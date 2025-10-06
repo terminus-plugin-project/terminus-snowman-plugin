@@ -18,14 +18,14 @@ class SnowmanCommand extends SiteCommand implements SiteAwareInterface
    * @command snowman
    * @aliases site:unfreeze
    *
-   * @param string $site Site to unfreeze
+   * @param string $site_name Site to unfreeze
    *
    * @usage terminus snowman <site>
    */
-  public function snowman($site)
+  public function snowman($site_name)
   {
     /** @var \Pantheon\Terminus\Models\Site $site */
-    $site = $this->getSite($site);
+    $site = $this->sites()->get($site_name);
 
     return $site->getWorkflows()->create('unfreeze_site');
   }
